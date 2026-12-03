@@ -17,10 +17,11 @@ const generateVariants = (
   const value = direction === 'right' || direction === 'down' ? 24 : -24;
 
   return {
-    hidden: { opacity: 0, [axis]: value },
+    hidden: { opacity: 0, x: axis === 'x' ? value : 0, y: axis === 'y' ? value : 0 },
     visible: {
       opacity: 1,
-      [axis]: 0,
+      x: 0,
+      y: 0,
       transition: {
         duration: 0.5,
         ease: [0.16, 1, 0.3, 1],

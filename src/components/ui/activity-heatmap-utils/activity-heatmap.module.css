@@ -372,10 +372,10 @@
   left: 0;
   display: block;
   padding: 7px 12px 8px;
-  border: 1px solid color-mix(in oklab, var(--background) 14%, var(--foreground));
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-control);
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--card-bg);
+  color: var(--foreground);
   box-shadow: var(--shadow-raised);
   transform-origin: 50% 100%;
   will-change: transform, opacity;
@@ -415,7 +415,7 @@
 }
 
 .tipSecondary {
-  color: color-mix(in oklab, var(--background) 68%, var(--foreground));
+  color: var(--muted-fg);
   font-size: var(--text-xs);
   line-height: 1.35;
 }

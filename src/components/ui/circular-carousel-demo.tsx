@@ -43,7 +43,7 @@ const items = [
 
 export default function CircularCarouselDemo() {
   return (
-    <div className="flex min-h-[480px] w-full items-center justify-center bg-zinc-950 p-8 rounded-2xl">
+    <div className="flex min-h-[480px] w-full items-center justify-center bg-background p-8 rounded-2xl">
       <CircularCarousel items={items} />
     </div>
   );

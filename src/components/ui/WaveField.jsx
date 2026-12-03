@@ -13,7 +13,10 @@ export default function WaveField({ className = "" }) {
     targetY: -2000,
   });
   const isRunningRef = useRef(isRunning);
-  isRunningRef.current = isRunning;
+
+  useEffect(() => {
+    isRunningRef.current = isRunning;
+  }, [isRunning]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -22,6 +25,10 @@ export default function WaveField({ className = "" }) {
 
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
+
+    const theme = getComputedStyle(document.documentElement);
+    const background = theme.getPropertyValue("--background").trim();
+    const accentRgb = theme.getPropertyValue("--accent-rgb").trim();
 
     let animId = 0;
     let time = 0;
@@ -52,8 +59,8 @@ export default function WaveField({ className = "" }) {
       pointer.x += (pointer.targetX - pointer.x) * 0.1;
       pointer.y += (pointer.targetY - pointer.y) * 0.1;
 
-      // Match the Hero section bg: #EDEDED
-      ctx.fillStyle = "#EDEDED";
+      // Keep the canvas consistent with the shared page palette.
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       const lines = 36;
@@ -82,7 +89,7 @@ export default function WaveField({ className = "" }) {
         }
 
         const alpha = 0.06 + (i / lines) * 0.22;
-        ctx.strokeStyle = `rgba(0, 0, 0, ${alpha})`;
+        ctx.strokeStyle = `rgb(${accentRgb} / ${alpha})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

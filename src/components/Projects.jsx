@@ -106,11 +106,11 @@ export default function Projects() {
           <ScrollAnimation
             direction="down"
             delay={0.1}
-            className="mt-8 rounded-3xl bg-[#0c0c0f] text-white p-5 sm:p-8 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden"
+            className="mt-8 rounded-3xl bg-card text-foreground p-5 sm:p-8 md:p-10 border border-foreground/10 shadow-2xl relative overflow-hidden"
           >
             {/* Ambient subtle backlights */}
-            <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-white/[0.04] rounded-full blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 bg-white/[0.04] rounded-full blur-3xl" />
+            <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-foreground/[0.04] rounded-full blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 bg-foreground/[0.04] rounded-full blur-3xl" />
 
             <div className="relative z-10 w-full">
               {/* Responsive Stutter-Free 3D Circular Orbit Carousel */}
@@ -125,7 +125,7 @@ export default function Projects() {
 
               {/* Active Project Spotlight Detail Card */}
               {activeProject && (
-                <div className="mt-8 pt-7 border-t border-white/10">
+                <div className="mt-8 pt-7 border-t border-foreground/10">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeProject.number}
@@ -136,15 +136,15 @@ export default function Projects() {
                       className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center"
                     >
                       {/* Preview Thumbnail */}
-                      <div className="md:col-span-6 relative group overflow-hidden rounded-2xl border border-white/15 bg-black/60 aspect-video shadow-xl flex items-center justify-center">
+                      <div className="md:col-span-6 relative group overflow-hidden rounded-2xl border border-foreground/15 bg-background/60 aspect-video shadow-xl flex items-center justify-center">
                         <img
                           src={activeProject.image}
                           alt={activeProject.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="eager"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-                        <span className="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono tracking-widest text-white/90 border border-white/10 shadow-sm">
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/20 to-transparent pointer-events-none" />
+                        <span className="absolute top-3 left-3 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono tracking-widest text-foreground/90 border border-foreground/10 shadow-sm">
                           {activeProject.number} / {activeProject.type}
                         </span>
                       </div>
@@ -153,20 +153,20 @@ export default function Projects() {
                       <div className="md:col-span-6 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center gap-3">
-                            <span className="text-xs font-mono uppercase tracking-widest text-white/50">
+                            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
                               {activeProject.year}
                             </span>
-                            <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                            <span className="text-xs font-mono uppercase tracking-widest text-white/80">
+                            <span className="w-1.5 h-1.5 rounded-full bg-foreground/20" />
+                            <span className="text-xs font-mono uppercase tracking-widest text-foreground/80">
                               {activeProject.type}
                             </span>
                           </div>
 
-                          <h3 className="text-2xl sm:text-3xl font-bold mt-2 text-white tracking-tight">
+                          <h3 className="text-2xl sm:text-3xl font-bold mt-2 text-foreground tracking-tight">
                             {activeProject.title}
                           </h3>
 
-                          <p className="text-sm sm:text-base text-white/70 mt-3 leading-relaxed">
+                          <p className="text-sm sm:text-base text-muted-foreground mt-3 leading-relaxed">
                             {activeProject.desc}
                           </p>
 
@@ -174,7 +174,7 @@ export default function Projects() {
                             {activeProject.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/80"
+                                className="text-xs font-mono px-2.5 py-1 rounded-lg bg-foreground/5 border border-foreground/10 text-foreground/80"
                               >
                                 {tag}
                               </span>
@@ -182,13 +182,13 @@ export default function Projects() {
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 pt-5 border-t border-white/10">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 pt-5 border-t border-foreground/10">
                           {activeProject.live && (
                             <a
                               href={activeProject.live}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs tracking-wider uppercase hover:bg-white/90 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-background font-bold text-xs tracking-wider uppercase hover:bg-accent/90 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
                             >
                               <ExternalLink size={14} />
                               Live Demo
@@ -199,7 +199,7 @@ export default function Projects() {
                               href={activeProject.repo}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 text-white font-semibold text-xs tracking-wider uppercase hover:bg-white/20 border border-white/10 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground/10 text-foreground font-semibold text-xs tracking-wider uppercase hover:bg-foreground/20 border border-foreground/10 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                             >
                               <GitBranch size={14} />
                               Source Code

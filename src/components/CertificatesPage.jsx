@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // ─────────────────────────────────────────────────────────────
 // NOTE: Styles are defined inline via <style> tag below so this
 // component matches the main portfolio's index.css design system
-// (light #EDEDED bg, black text, Courier New mono, #d9ff3f acid)
+// (shared charcoal surfaces, muted text, and blue accents)
 // ─────────────────────────────────────────────────────────────
 
 const certificates = [
@@ -94,8 +94,8 @@ export default function CertificatesPage({ onBack }) {
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       style={{
         minHeight: "100vh",
-        background: "#EDEDED",
-        color: "#000",
+        background: "var(--background)",
+        color: "var(--foreground)",
         fontFamily: '"Geist Sans","Arial Narrow",Arial,sans-serif',
         overflowX: "hidden",
         position: "relative"
@@ -106,8 +106,8 @@ export default function CertificatesPage({ onBack }) {
         .cp-bg {
           position: fixed; inset: 0; pointer-events: none; z-index: 0;
           background-image:
-            linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            linear-gradient(rgb(var(--foreground-rgb) / 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--foreground-rgb) / 0.05) 1px, transparent 1px);
           background-size: 60px 60px;
         }
         .cp-inner {
@@ -120,23 +120,23 @@ export default function CertificatesPage({ onBack }) {
         .cp-back {
           display: inline-flex; align-items: center; gap: 10px;
           background: transparent; border: 0;
-          color: rgba(0,0,0,0.4);
+          color: var(--muted-fg);
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
           letter-spacing: 0.15em; text-transform: uppercase;
           margin-top: 40px; margin-bottom: 52px;
           cursor: pointer; transition: color 0.2s;
         }
-        .cp-back:hover { color: #000; }
+        .cp-back:hover { color: var(--foreground); }
         .cp-back svg { transition: transform 0.2s cubic-bezier(0.16,1,0.3,1); }
         .cp-back:hover svg { transform: translateX(-4px); }
 
         /* Section marker */
         .cp-marker {
           display: flex; align-items: center; gap: 40px;
-          border-top: 1px solid rgba(0,0,0,0.18);
+          border-top: 1px solid rgb(var(--foreground-rgb) / 0.18);
           padding-top: 12px; margin-bottom: 20px;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.5);
+          letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-fg);
         }
         .cp-marker__count { margin-left: auto; }
 
@@ -152,13 +152,13 @@ export default function CertificatesPage({ onBack }) {
           font-weight: 800; letter-spacing: -0.065em; line-height: 1.05; margin: 0;
           max-width: 100%; overflow-wrap: anywhere;
         }
-        .cp-title em { font-style: normal; color: #d9ff3f; }
+        .cp-title em { font-style: normal; color: var(--accent); }
 
         /* View switcher */
         .cp-switch {
           display: inline-flex; align-items: center; gap: 4px;
-          border: 1px solid rgba(0,0,0,0.14); border-radius: 10px;
-          padding: 4px; background: rgba(0,0,0,0.03);
+          border: 1px solid rgb(var(--foreground-rgb) / 0.16); border-radius: 10px;
+          padding: 4px; background: rgb(var(--foreground-rgb) / 0.03);
           flex-shrink: 0; align-self: flex-start;
         }
         @media(min-width:768px){ .cp-switch{ align-self: auto; } }
@@ -168,10 +168,10 @@ export default function CertificatesPage({ onBack }) {
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
           letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
           transition: background 0.18s, color 0.18s;
-          background: transparent; color: rgba(0,0,0,0.38);
+          background: transparent; color: var(--muted-fg);
         }
-        .cp-switch-btn--on { background: #000; color: #EDEDED; }
-        .cp-switch-btn:not(.cp-switch-btn--on):hover { color: #000; }
+        .cp-switch-btn--on { background: var(--accent); color: var(--background); }
+        .cp-switch-btn:not(.cp-switch-btn--on):hover { color: var(--foreground); }
 
         /* Controls row */
         .cp-controls {
@@ -184,17 +184,17 @@ export default function CertificatesPage({ onBack }) {
         @media(min-width:768px){ .cp-search{ max-width: 380px; } }
         .cp-search-icon {
           position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-          color: rgba(0,0,0,0.28); pointer-events: none; transition: color 0.2s;
+          color: var(--muted-fg); pointer-events: none; transition: color 0.2s;
         }
-        .cp-search:focus-within .cp-search-icon { color: #000; }
+        .cp-search:focus-within .cp-search-icon { color: var(--foreground); }
         .cp-search input {
-          width: 100%; background: #fff; border: 1px solid rgba(0,0,0,0.12);
+          width: 100%; background: var(--card-bg); border: 1px solid rgb(var(--foreground-rgb) / 0.16);
           border-radius: 10px; padding: 11px 14px 11px 40px;
           font-family: "Courier New",monospace; font-size: 11px; font-weight: 700;
-          letter-spacing: 0.08em; color: #000; outline: none; transition: border-color 0.2s;
+          letter-spacing: 0.08em; color: var(--foreground); outline: none; transition: border-color 0.2s;
         }
-        .cp-search input::placeholder { color: rgba(0,0,0,0.28); }
-        .cp-search input:focus { border-color: #000; }
+        .cp-search input::placeholder { color: var(--muted-fg); }
+        .cp-search input:focus { border-color: var(--accent); }
 
         /* Filters */
         .cp-filters {
@@ -204,28 +204,28 @@ export default function CertificatesPage({ onBack }) {
           -ms-overflow-style: none; scrollbar-width: none;
         }
         .cp-filters::-webkit-scrollbar { display: none; }
-        .cp-filter-icon { color: rgba(0,0,0,0.3); flex-shrink: 0; }
+        .cp-filter-icon { color: var(--muted-fg); flex-shrink: 0; }
         .cp-filter {
           flex-shrink: 0; padding: 6px 14px; border-radius: 999px;
-          border: 1px solid rgba(0,0,0,0.12); background: transparent;
+          border: 1px solid rgb(var(--foreground-rgb) / 0.16); background: transparent;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
           letter-spacing: 0.1em; text-transform: uppercase;
-          color: rgba(0,0,0,0.45); cursor: pointer; white-space: nowrap;
+          color: var(--muted-fg); cursor: pointer; white-space: nowrap;
           transition: background 0.18s, color 0.18s, border-color 0.18s;
         }
-        .cp-filter--on { background: #000; color: #d9ff3f; border-color: #000; }
-        .cp-filter:not(.cp-filter--on):hover { border-color: #000; color: #000; }
+        .cp-filter--on { background: var(--muted-bg); color: var(--accent); border-color: var(--line-dark); }
+        .cp-filter:not(.cp-filter--on):hover { border-color: var(--line-dark); color: var(--foreground); }
 
         /* Empty */
         .cp-empty {
           text-align: center; padding: 80px 0;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.14em; color: rgba(0,0,0,0.3); text-transform: uppercase;
+          letter-spacing: 0.14em; color: var(--muted-fg); text-transform: uppercase;
         }
         .cp-empty button {
           display: block; margin: 14px auto 0;
           background: transparent; border: 0; font: inherit; font-weight: 700;
-          color: #000; cursor: pointer;
+          color: var(--foreground); cursor: pointer;
           text-decoration: underline; text-underline-offset: 3px;
         }
 
@@ -243,7 +243,7 @@ export default function CertificatesPage({ onBack }) {
 
         .cp-cube-face {
           position: absolute; width: 100%; height: 100%;
-          border: 1px solid rgba(0,0,0,0.14); background: #fff;
+          border: 1px solid rgb(var(--foreground-rgb) / 0.16); background: var(--card-bg);
           overflow: hidden; cursor: pointer;
           box-shadow: 0 8px 32px rgba(0,0,0,0.1);
         }
@@ -257,37 +257,37 @@ export default function CertificatesPage({ onBack }) {
           position: absolute; inset: 0;
           display: flex; flex-direction: column; align-items: center; justify-content: center;
           padding: 14px; text-align: center; opacity: 0;
-          background: rgba(237,237,237,0.93); transition: opacity 0.25s;
+          background: rgb(var(--background-rgb) / 0.93); transition: opacity 0.25s;
         }
         .cp-cube-face:hover .cp-cube-overlay { opacity: 1; }
         .cp-cube-eye {
           width: 38px; height: 38px; border-radius: 50%;
-          background: #000; color: #d9ff3f;
+          background: var(--muted-bg); color: var(--accent);
           display: flex; align-items: center; justify-content: center;
           margin-bottom: 10px;
         }
         .cp-cube-name {
           font-family: "Courier New",monospace; font-size: 11px; font-weight: 700;
-          letter-spacing: 0.08em; text-transform: uppercase; color: #000; margin: 0 0 4px;
+          letter-spacing: 0.08em; text-transform: uppercase; color: var(--foreground); margin: 0 0 4px;
         }
         .cp-cube-issuer {
-          font-family: "Courier New",monospace; font-size: 10px; color: rgba(0,0,0,0.45);
+          font-family: "Courier New",monospace; font-size: 10px; color: var(--muted-fg);
         }
         .cp-cube-empty {
           width: 100%; height: 100%;
           display: flex; align-items: center; justify-content: center;
-          border: 2px dashed rgba(0,0,0,0.08); color: rgba(0,0,0,0.12);
+          border: 2px dashed rgb(var(--foreground-rgb) / 0.16); color: rgb(var(--foreground-rgb) / 0.12);
         }
 
         .cp-cube-hint {
           margin-top: 40px; text-align: center;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.14em; color: rgba(0,0,0,0.3); text-transform: uppercase;
+          letter-spacing: 0.14em; color: var(--muted-fg); text-transform: uppercase;
         }
         .cp-cube-hint button {
           display: block; margin: 8px auto 0;
           background: transparent; border: 0; font: inherit; font-size: 10px;
-          letter-spacing: 0.12em; color: #000; cursor: pointer;
+          letter-spacing: 0.12em; color: var(--foreground); cursor: pointer;
           text-decoration: underline; text-underline-offset: 3px;
         }
 
@@ -300,19 +300,19 @@ export default function CertificatesPage({ onBack }) {
 
         /* Card */
         .cp-card {
-          background: #fff; border: 1px solid rgba(0,0,0,0.1);
+          background: var(--card-bg); border: 1px solid rgb(var(--foreground-rgb) / 0.16);
           overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
           box-shadow: 0 2px 12px rgba(0,0,0,0.05);
           transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
         }
         .cp-card:hover {
-          border-color: #000;
+          border-color: var(--line-dark);
           box-shadow: 0 10px 36px rgba(0,0,0,0.12);
           transform: translateY(-3px);
         }
         .cp-card__img-wrap {
           position: relative; width: 100%; aspect-ratio: 16/9;
-          overflow: hidden; background: #f0f0f0;
+          overflow: hidden; background: var(--card-bg);
         }
         .cp-card__img {
           width: 100%; height: 100%; object-fit: cover; display: block;
@@ -324,8 +324,8 @@ export default function CertificatesPage({ onBack }) {
           position: absolute; top: 10px; left: 12px;
           font-family: "Courier New",monospace; font-size: 9px; font-weight: 700;
           letter-spacing: 0.12em; text-transform: uppercase;
-          background: rgba(255,255,255,0.92); color: #000;
-          padding: 4px 9px; border: 1px solid rgba(0,0,0,0.12);
+          background: rgb(var(--background-rgb) / 0.92); color: var(--foreground);
+          padding: 4px 9px; border: 1px solid rgb(var(--foreground-rgb) / 0.16);
         }
         .cp-card__hover {
           position: absolute; inset: 0;
@@ -336,39 +336,39 @@ export default function CertificatesPage({ onBack }) {
         .cp-card:hover .cp-card__hover { opacity: 1; }
         .cp-card__inspect {
           display: inline-flex; align-items: center; gap: 7px;
-          padding: 9px 18px; background: #EDEDED; color: #000;
+          padding: 9px 18px; background: var(--background); color: var(--foreground);
           border: none; font-family: "Courier New",monospace;
           font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
           cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.15); transition: background 0.2s;
         }
-        .cp-card__inspect:hover { background: #d9ff3f; }
+        .cp-card__inspect:hover { background: var(--accent); color: var(--background); }
         .cp-card__body {
           padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; gap: 8px;
         }
         .cp-card__meta {
           display: flex; align-items: center; justify-content: space-between;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.1em; color: rgba(0,0,0,0.38);
+          letter-spacing: 0.1em; color: var(--muted-fg);
         }
         .cp-card__date { display: flex; align-items: center; gap: 5px; }
         .cp-card__title {
           font-size: clamp(1.1rem,2vw,1.45rem); font-weight: 700;
-          letter-spacing: -0.04em; color: #000; margin: 0; line-height: 1.1;
+          letter-spacing: -0.04em; color: var(--foreground); margin: 0; line-height: 1.1;
           transition: color 0.2s;
         }
-        .cp-card:hover .cp-card__title { color: #000; }
+        .cp-card:hover .cp-card__title { color: var(--foreground); }
         .cp-card__desc {
-          font-size: 13px; line-height: 1.55; color: rgba(0,0,0,0.52); margin: 0; flex: 1;
+          font-size: 13px; line-height: 1.55; color: var(--muted-fg); margin: 0; flex: 1;
           display: -webkit-box; -webkit-line-clamp: 2;
           -webkit-box-orient: vertical; overflow: hidden;
         }
         .cp-card__footer {
           display: flex; align-items: center; justify-content: space-between;
-          padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.07); margin-top: auto;
+          padding-top: 14px; border-top: 1px solid rgb(var(--foreground-rgb) / 0.16); margin-top: auto;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
         }
-        .cp-card__verified { color: rgba(0,0,0,0.3); text-transform: uppercase; }
-        .cp-card__view { display: flex; align-items: center; gap: 5px; color: #000; text-transform: uppercase; }
+        .cp-card__verified { color: var(--muted-fg); text-transform: uppercase; }
+        .cp-card__view { display: flex; align-items: center; gap: 5px; color: var(--foreground); text-transform: uppercase; }
 
         /* Lightbox */
         .cp-lb-bg {
@@ -381,22 +381,22 @@ export default function CertificatesPage({ onBack }) {
         @media(min-width:640px){ .cp-lb-bg{ padding: 32px; } }
         .cp-lb {
           position: relative; max-width: 680px; width: 100%;
-          background: #fff; border: 1px solid rgba(0,0,0,0.12);
+          background: var(--card-bg); border: 1px solid rgb(var(--foreground-rgb) / 0.16);
           overflow: hidden; display: flex; flex-direction: column;
           max-height: 90vh; box-shadow: 0 24px 64px rgba(0,0,0,0.22);
         }
         .cp-lb__close {
           position: absolute; top: 14px; right: 14px; z-index: 10;
           width: 36px; height: 36px; border-radius: 50%;
-          border: 1px solid rgba(0,0,0,0.14); background: rgba(255,255,255,0.92);
-          color: #000; display: flex; align-items: center; justify-content: center;
+          border: 1px solid rgb(var(--foreground-rgb) / 0.16); background: rgb(var(--background-rgb) / 0.92);
+          color: var(--foreground); display: flex; align-items: center; justify-content: center;
           cursor: pointer; transition: background 0.2s, border-color 0.2s;
         }
-        .cp-lb__close:hover { background: #d9ff3f; border-color: #d9ff3f; }
+        .cp-lb__close:hover { background: var(--accent); border-color: var(--accent); color: var(--background); }
         .cp-lb__img-wrap {
-          background: #f0f0f0; padding: 16px;
+          background: var(--card-bg); padding: 16px;
           display: flex; align-items: center; justify-content: center;
-          border-bottom: 1px solid rgba(0,0,0,0.07);
+          border-bottom: 1px solid rgb(var(--foreground-rgb) / 0.16);
         }
         .cp-lb__img { width: 100%; max-height: 52vh; object-fit: contain; display: block; }
         .cp-lb__body {
@@ -406,30 +406,30 @@ export default function CertificatesPage({ onBack }) {
         .cp-lb__body::-webkit-scrollbar { display: none; }
         .cp-lb__issuer {
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.38); margin: 0 0 6px;
+          letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-fg); margin: 0 0 6px;
         }
         .cp-lb__title {
           font-size: clamp(1.4rem,3vw,2rem); font-weight: 800;
-          letter-spacing: -0.05em; color: #000; margin: 0 0 10px;
+          letter-spacing: -0.05em; color: var(--foreground); margin: 0 0 10px;
         }
-        .cp-lb__desc { font-size: 14px; line-height: 1.62; color: rgba(0,0,0,0.52); margin: 0; }
+        .cp-lb__desc { font-size: 14px; line-height: 1.62; color: var(--muted-fg); margin: 0; }
         .cp-lb__actions {
           display: flex; align-items: center; justify-content: space-between;
-          margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.08);
+          margin-top: 24px; padding-top: 20px; border-top: 1px solid rgb(var(--foreground-rgb) / 0.16);
         }
         .cp-lb__date {
           display: flex; align-items: center; gap: 7px;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.12em; color: rgba(0,0,0,0.38); text-transform: uppercase;
+          letter-spacing: 0.12em; color: var(--muted-fg); text-transform: uppercase;
         }
         .cp-lb__verify {
           display: inline-flex; align-items: center; gap: 6px;
           font-family: "Courier New",monospace; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.12em; text-transform: uppercase; color: #000; text-decoration: none;
-          border-bottom: 1px solid rgba(0,0,0,0.28); padding-bottom: 2px;
+          letter-spacing: 0.12em; text-transform: uppercase; color: var(--foreground); text-decoration: none;
+          border-bottom: 1px solid rgb(var(--foreground-rgb) / 0.28); padding-bottom: 2px;
           transition: border-color 0.2s, color 0.2s;
         }
-        .cp-lb__verify:hover { border-color: #d9ff3f; }
+        .cp-lb__verify:hover { border-color: var(--accent); }
       `}</style>
 
       <div className="cp-bg" />

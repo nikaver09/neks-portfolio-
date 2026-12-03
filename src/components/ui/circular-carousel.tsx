@@ -212,15 +212,15 @@ export function CircularCarousel({
             height: `${radiusY * 2 + 30}px`,
             borderRadius: "50%",
           }}
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/[0.04] bg-radial from-white/[0.02] to-transparent"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-foreground/[0.04] bg-radial from-foreground/[0.02] to-transparent"
         />
 
         {/* Ambient Project Watermark in the orbit center */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center opacity-15">
-          <span className="font-mono text-4xl sm:text-5xl font-black tracking-tighter text-white">
+          <span className="font-mono text-4xl sm:text-5xl font-black tracking-tighter text-foreground">
             {String(activeIndex + 1).padStart(2, "0")}
           </span>
-          <span className="text-[10px] font-mono tracking-widest text-white/80 uppercase">
+          <span className="text-[10px] font-mono tracking-widest text-foreground/80 uppercase">
             / {String(total).padStart(2, "0")}
           </span>
         </div>
@@ -260,8 +260,8 @@ export function CircularCarousel({
                 "group flex flex-col justify-between rounded-2xl border p-3.5 sm:p-4 text-left transition-all duration-300",
                 "cursor-pointer backdrop-blur-md",
                 isActive
-                  ? "border-white/30 bg-gradient-to-b from-zinc-800/95 to-zinc-900/95 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.7)] ring-1 ring-white/20"
-                  : "border-white/10 bg-zinc-900/80 hover:border-white/20 hover:bg-zinc-800/80 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)]"
+                  ? "border-foreground/30 bg-gradient-to-b from-card/95 to-background/95 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.7)] ring-1 ring-accent/20"
+                  : "border-foreground/10 bg-background/80 hover:border-foreground/20 hover:bg-card/80 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)]"
               )}
               aria-label={`${item.title} (${item.tag || "Project"})`}
               role="option"
@@ -274,14 +274,14 @@ export function CircularCarousel({
                     className={cn(
                       "rounded-full px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-medium tracking-wider uppercase truncate",
                       isActive
-                        ? "bg-white/15 text-white"
-                        : "bg-white/5 text-white/60 group-hover:text-white/80"
+                        ? "bg-foreground/15 text-foreground"
+                        : "bg-foreground/5 text-muted-foreground group-hover:text-foreground/80"
                     )}
                   >
                     {item.tag}
                   </span>
                 )}
-                <span className="font-mono text-[9px] sm:text-[10px] text-white/40 ml-auto">
+                <span className="font-mono text-[9px] sm:text-[10px] text-muted-foreground ml-auto">
                   {item.id}
                 </span>
               </div>
@@ -292,16 +292,15 @@ export function CircularCarousel({
                   className={cn(
                     "font-bold leading-snug truncate transition-colors duration-200",
                     isMobile ? "text-xs" : "text-sm",
-                    isActive ? "text-white" : "text-white/80 group-hover:text-white"
+                    isActive ? "text-foreground" : "text-foreground/80 group-hover:text-foreground"
                   )}
                 >
                   {item.title}
                 </h3>
                 <p
                   className={cn(
-                    "mt-0.5 line-clamp-1 leading-normal transition-colors duration-200",
+                    "mt-0.5 line-clamp-1 leading-normal text-muted-foreground transition-colors duration-200",
                     isMobile ? "text-[10px]" : "text-xs",
-                    isActive ? "text-white/70" : "text-white/40"
                   )}
                 >
                   {item.description}
@@ -318,7 +317,7 @@ export function CircularCarousel({
         <button
           onClick={prev}
           aria-label="Previous project"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:text-white hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/10 bg-foreground/5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:bg-foreground/15 hover:text-foreground hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -338,8 +337,8 @@ export function CircularCarousel({
                   className={cn(
                     "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
                     isCurrent
-                      ? "w-6 bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
-                      : "w-1.5 bg-white/20 hover:bg-white/50"
+                      ? "w-6 bg-accent shadow-[0_0_8px_rgba(155,185,212,0.6)]"
+                      : "w-1.5 bg-foreground/20 hover:bg-foreground/50"
                   )}
                   aria-label={`Go to slide ${i + 1}: ${item.title}`}
                 />
@@ -355,8 +354,8 @@ export function CircularCarousel({
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer",
               isPlaying
-                ? "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
-                : "border-white/10 bg-transparent text-white/50 hover:text-white hover:border-white/30"
+                ? "border-foreground/20 bg-foreground/10 text-foreground/90 hover:bg-foreground/20"
+                : "border-foreground/10 bg-transparent text-muted-foreground hover:text-foreground hover:border-foreground/30"
             )}
           >
             {isPlaying ? (
@@ -371,7 +370,7 @@ export function CircularCarousel({
         <button
           onClick={next}
           aria-label="Next project"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:text-white hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/10 bg-foreground/5 text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:bg-foreground/15 hover:text-foreground hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

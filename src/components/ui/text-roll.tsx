@@ -25,7 +25,7 @@ export default function TextRoll({
       initial="initial"
       whileHover="hovered"
       className={cn(
-        "relative block overflow-hidden text-black",
+        "relative block overflow-hidden text-foreground",
         className
       )}
       style={{

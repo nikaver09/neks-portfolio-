@@ -344,7 +344,7 @@ export function WorksWheel({
                     marginTop: -metrics.cardH / 2,
                   }}
                 >
-                  <span className="bg-white/80 border border-black/10 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] relative block size-full overflow-hidden rounded-xl">
+                  <span className="bg-card border border-foreground/10 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.18)] relative block size-full overflow-hidden rounded-xl">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -352,7 +352,7 @@ export function WorksWheel({
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {action && item.href ? (
-                      <span className="bg-black/85 text-white pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] opacity-0 backdrop-blur-md transition group-hover:translate-y-0 group-hover:opacity-100 shadow-md">
+                      <span className="bg-background/85 text-foreground pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] opacity-0 backdrop-blur-md transition group-hover:translate-y-0 group-hover:opacity-100 shadow-md">
                         <ArrowUpRight className="size-3" aria-hidden="true" />
                         {action}
                       </span>
@@ -370,21 +370,21 @@ export function WorksWheel({
           proportions inside a card as well as at full bleed. */}
       <div
         ref={labelRef}
-        className="pointer-events-none absolute inset-0 grid place-items-center tracking-tight font-tech font-bold uppercase text-black/10 select-none"
+        className="pointer-events-none absolute inset-0 grid place-items-center tracking-tight font-tech font-bold uppercase text-foreground/10 select-none"
         style={{ fontSize: metrics.title }}
       >
         {label}
       </div>
       <div
         ref={titleRef}
-        className="pointer-events-none absolute top-1/2 left-[8%] -translate-y-1/2 tracking-tight opacity-0 font-tech font-bold uppercase text-black"
+        className="pointer-events-none absolute top-1/2 left-[8%] -translate-y-1/2 tracking-tight opacity-0 font-tech font-bold uppercase text-foreground"
         style={{ fontSize: metrics.title }}
       >
         {items[active]?.title}
       </div>
 
       <ol
-        className="text-black/40 absolute top-[7.5%] right-[2.5%] text-right leading-[1.75] font-mono"
+        className="text-muted-foreground absolute top-[7.5%] right-[2.5%] text-right leading-[1.75] font-mono"
         style={{ fontSize: metrics.index }}
       >
         {items.map((item, i) => (
@@ -393,8 +393,8 @@ export function WorksWheel({
               type="button"
               onClick={() => to(i + 1)}
               className={cn(
-                "focus-visible:outline-black cursor-pointer transition-colors outline-none focus-visible:outline-1 hover:text-black",
-                i === active && "text-black font-semibold",
+                "focus-visible:outline-accent cursor-pointer transition-colors outline-none focus-visible:outline-1 hover:text-foreground",
+                i === active && "text-foreground font-semibold",
               )}
             >
               {item.title}

@@ -17,7 +17,7 @@
   inset: 0 0 auto;
   height: var(--navigation-height);
   z-index: 100;
-  background: #ededed;
+  background: var(--background);
   border-bottom: 1px solid var(--line);
 }
 
@@ -42,8 +42,8 @@
   left: 80px;
   z-index: 150;
   padding: 12px 18px;
-  background: #000;
-  color: #fff;
+  background: var(--muted-bg);
+  color: var(--foreground);
   border-radius: 6px;
   transform: translateY(-160%);
 }
@@ -126,7 +126,7 @@
 .experience-heading > div > p {
   max-width: 38ch;
   margin: 0;
-  color: #555;
+  color: var(--muted-fg);
 }
 
 .app-shell .contact-layout {

@@ -10,7 +10,7 @@ export interface GradientBarsProps {
 
 export const GradientBars: React.FC<GradientBarsProps> = ({
   numBars = 15,
-  gradientFrom = "rgb(64, 64, 64)",
+  gradientFrom = "var(--surface-hover)",
   gradientTo = "transparent",
   animationDuration = 2,
   className = "",
@@ -87,10 +87,10 @@ export interface ComponentProps {
 
 export default function Component({
   numBars = 7,
-  gradientFrom = "rgb(64, 64, 64)",
+  gradientFrom = "var(--surface-hover)",
   gradientTo = "transparent",
   animationDuration = 2,
-  backgroundColor = "rgb(10, 10, 10)",
+  backgroundColor = "var(--background)",
   children,
 }: ComponentProps) {
   return (

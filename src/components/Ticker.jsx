@@ -139,7 +139,7 @@ const techStack = [
 export default function Ticker() {
   return (
     <div
-      className="relative w-full overflow-hidden border-y border-black/10 bg-[#E5E5E5] py-3 select-none"
+      className="relative w-full overflow-hidden border-y border-foreground/10 bg-background py-3 select-none"
       aria-label="Core skills and technology stack"
     >
       <Marquee
@@ -153,15 +153,15 @@ export default function Ticker() {
         <MarqueeContent pauseOnHover={false}>
           {techStack.map((tech) => (
             <MarqueeItem key={tech.name}>
-              <div className="relative flex items-center gap-2.5 rounded-full border border-black/12 bg-[#EDEDED] px-4 py-1.5 text-black shadow-xs transition-colors duration-200">
-                <div className="flex size-5 shrink-0 items-center justify-center text-black/85">
+              <div className="relative flex items-center gap-2.5 rounded-full border border-foreground/15 bg-card px-4 py-1.5 text-foreground shadow-xs transition-colors duration-200">
+                <div className="flex size-5 shrink-0 items-center justify-center text-foreground/85">
                   {tech.logo}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-tech text-xs font-bold tracking-wider uppercase">
                     {tech.name}
                   </span>
-                  <span className="hidden sm:inline-block rounded-xs bg-black/5 px-1.5 py-0.5 text-[9px] font-mono tracking-tight text-black/60">
+                  <span className="hidden sm:inline-block rounded-xs bg-foreground/5 px-1.5 py-0.5 text-[9px] font-mono tracking-tight text-muted-foreground">
                     {tech.category}
                   </span>
                 </div>
@@ -173,12 +173,12 @@ export default function Ticker() {
         <MarqueeEdge
           side="left"
           size="default"
-          className="w-24 bg-gradient-to-r from-[#E5E5E5] via-[#E5E5E5]/80 to-transparent pointer-events-none z-10"
+          className="w-24 bg-gradient-to-r from-background via-background/80 to-transparent pointer-events-none z-10"
         />
         <MarqueeEdge
           side="right"
           size="default"
-          className="w-24 bg-gradient-to-l from-[#E5E5E5] via-[#E5E5E5]/80 to-transparent pointer-events-none z-10"
+          className="w-24 bg-gradient-to-l from-background via-background/80 to-transparent pointer-events-none z-10"
         />
       </Marquee>
     </div>

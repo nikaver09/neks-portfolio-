@@ -1,5 +1,14 @@
 .text-scroll__lines { display: block; }
 
+.text-scroll__lines,
+.text-scroll__line {
+  color: #ffffff;
+}
+
+.text-scroll .text-scroll__line em {
+  color: #fffdd0;
+}
+
 .text-scroll__line {
   display: block;
   /* Contain the scattered letters without changing the section's dimensions. */

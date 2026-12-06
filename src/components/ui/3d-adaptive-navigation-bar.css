@@ -9,7 +9,7 @@
   pointer-events: auto;
   border: 1px solid rgb(var(--foreground-rgb) / .18);
   border-radius: 999px;
-  background: linear-gradient(165deg, var(--surface-hover) 0%, var(--card-bg) 28%, var(--background) 65%, var(--muted-bg) 100%);
+  background: #2a2b2a;
   box-shadow:
     0 4px 8px rgb(0 0 0 / .18),
     0 12px 28px -8px rgb(0 0 0 / .4),
@@ -34,9 +34,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 25% 0%, rgb(var(--foreground-rgb) / .13), transparent 60%),
-    linear-gradient(180deg, rgb(var(--foreground-rgb) / .06), transparent 50%);
+  background: none;
 }
 
 .pill-nav__toggle {

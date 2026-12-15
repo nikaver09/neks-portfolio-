@@ -1421,3 +1421,37 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Seven-cell honeycomb: shared by the opening screen and standalone UI component. */
+.honeycomb {
+  position:relative;
+  width:clamp(88px,18vmin,136px);
+  aspect-ratio:1;
+  flex:none;
+  color:inherit;
+}
+.honeycomb>div {
+  position:absolute;
+  width:30%;
+  height:26%;
+  margin-left:-15%;
+  margin-top:-13%;
+  background:currentColor;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  animation:honeycomb 2.1s cubic-bezier(.45,0,.25,1) infinite both;
+  transform-origin:center;
+}
+.honeycomb>div:nth-child(1) { left:26%; top:36.15%; animation-delay:-1.8s; }
+.honeycomb>div:nth-child(2) { left:50%; top:22.3%; animation-delay:-1.5s; }
+.honeycomb>div:nth-child(3) { left:74%; top:36.15%; animation-delay:-1.2s; }
+.honeycomb>div:nth-child(4) { left:74%; top:63.85%; animation-delay:-.9s; }
+.honeycomb>div:nth-child(5) { left:50%; top:77.7%; animation-delay:-.6s; }
+.honeycomb>div:nth-child(6) { left:26%; top:63.85%; animation-delay:-.3s; }
+.honeycomb>div:nth-child(7) { left:50%; top:50%; animation-delay:0s; }
+@keyframes honeycomb {
+  0%,20%,80%,100% { opacity:0; transform:scale(0); }
+  30%,70% { opacity:1; transform:scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .honeycomb>div { animation:none; opacity:1; transform:none; }
+}

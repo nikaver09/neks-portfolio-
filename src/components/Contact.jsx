@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { supabase } from "../lib/supabase";
 import ScrollAnimation from "./ui/scroll-animation";
-import TextScrollAnimation from "./ui/text-scroll-animation";
 
 const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
 const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
@@ -53,13 +52,12 @@ export default function Contact() {
     <section id="contact" className="section contact-section">
       <div className="section-shell">
         <ScrollAnimation direction="down" viewport={{ amount: 0.2, margin: "0px 0px -50px 0px" }}>
-          <div className="section-marker"><span>05</span><span>CONTACT</span></div>
+          <div className="ed-label"><span>07 / CONTACT</span><span aria-hidden="true">＋</span></div>
         </ScrollAnimation>
 
         <div className="contact-layout">
           <div className="contact-copy">
-            <TextScrollAnimation className="section-display"
-              lines={[{ text: "HAVE A GOOD" }, { text: "IDEA?", accent: true }]} />
+            <h2 className="contact-editorial-title"><span>HAVE A GOOD</span><span>IDEA?</span></h2>
             <p>Whether it&apos;s a product to ship, a role to discuss, or a problem worth solving, I&apos;d love to hear it.</p>
             <div className="contact-details">
               <a href="mailto:nkavs777@gmail.com"><Mail size={17} /> NKAVS777@GMAIL.COM <ArrowUpRight size={14} /></a>

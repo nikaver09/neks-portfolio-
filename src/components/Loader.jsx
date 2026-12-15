@@ -1,36 +1,32 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { AbstractCubeIsometricLoader } from "./ui/abstract-cube-isometric-loader";
+﻿import { useEffect, useState } from 'react';
+import './Loader.css';
+import { HoneycombLoader } from './ui/honeycomb-loader';
 
 export default function Loader({ onComplete }) {
   const [leaving, setLeaving] = useState(false);
-  const reducedMotion = useReducedMotion();
-
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     let completionTimeout;
     const exitTimeout = window.setTimeout(() => {
       setLeaving(true);
-      completionTimeout = window.setTimeout(() => onComplete?.(), 780);
-    }, 1450);
-
+      completionTimeout = window.setTimeout(onComplete, reducedMotion.matches ? 120 : 1000);
+    }, reducedMotion.matches ? 150 : 1500);
+    const skip = event => { if (event.key === 'Escape') onComplete(); };
+    window.addEventListener('keydown', skip);
     return () => {
       window.clearTimeout(exitTimeout);
       window.clearTimeout(completionTimeout);
+      window.removeEventListener('keydown', skip);
+      document.body.style.overflow = previousOverflow;
     };
   }, [onComplete]);
-
-  return (
-    <div className={`site-loader ${leaving ? "site-loader--leaving" : ""}`} aria-label="Loading portfolio">
-      <div className="site-loader__panel site-loader__panel--top" aria-hidden="true" />
-      <div className="site-loader__panel site-loader__panel--bottom" aria-hidden="true" />
-      <div className="site-loader__glow" aria-hidden="true" />
-      <motion.div
-        className="site-loader__center"
-        animate={leaving ? { opacity: 0, scale: reducedMotion ? 1 : 1.06 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-      >
-        <AbstractCubeIsometricLoader dotSize={6} gap={4} speed={1.2} />
-      </motion.div>
+  return <div className={`cinema-loader${leaving ? ' cinema-loader--leaving' : ''}`}>
+    <div className="cinema-loader__curtain cinema-loader__curtain--top" aria-hidden="true" />
+    <div className="cinema-loader__curtain cinema-loader__curtain--bottom" aria-hidden="true" />
+    <div className="cinema-loader__identity" role="status" aria-label="Opening Nicos Avergonzado’s portfolio">
+      <HoneycombLoader role="presentation" aria-label={undefined} aria-hidden="true" />
     </div>
-  );
+  </div>;
 }

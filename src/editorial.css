@@ -225,3 +225,18 @@ body { font-family:Inter,Arial,sans-serif; }
   .editorial .contact-details a,.editorial .contact-details>span,
   .editorial .contact-section button { font-size:8px; letter-spacing:.08em; }
 }
+
+/* Keep role, dates, and technologies readable at every screen size. */
+.ed-experience article>* { min-width:0; }
+.ed-experience .ed-experience__tools { line-height:1.8; color:#666; }
+.ed-experience .ed-experience__period { white-space:nowrap; }
+@media(max-width:900px) {
+  .ed-experience article { grid-template-columns:25px minmax(0,1fr) auto; gap:10px 20px; }
+  .ed-experience .ed-experience__tools { display:block; grid-column:2; grid-row:2; }
+  .ed-experience .ed-experience__period { grid-column:3; grid-row:1; }
+}
+@media(max-width:600px) {
+  .ed-experience article { grid-template-columns:20px minmax(0,1fr); gap:10px 12px; }
+  .ed-experience .ed-experience__period { grid-column:2; grid-row:2; }
+  .ed-experience .ed-experience__tools { grid-column:2; grid-row:3; }
+}

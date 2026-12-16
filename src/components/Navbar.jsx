@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import './Navbar.css';
 
 const links = [
-  ['About', '#about'], ['Work', '#projects'], ['Skills', '#skills'],
-  ['Experience', '#experience'], ['Contact', '#contact'],
+  ['About', '/about'], ['Work', '/project'], ['Skills', '/skills'],
+  ['Experience', '/experience'], ['Contact', '/contact'],
 ];
 
 export default function Navbar({ onNavigateToCertificates }) {
@@ -87,7 +87,7 @@ export default function Navbar({ onNavigateToCertificates }) {
 
   return <>
     <header ref={header} className="nk-nav">
-      <a className="nk-nav__brand" href="#hero" aria-label="Nicos home">NK<span>®</span></a>
+      <a className="nk-nav__brand" href="/" aria-label="Nicos home">NK<span>®</span></a>
       <button ref={toggle} className="nk-menu-toggle" type="button" aria-expanded={open} aria-controls="nk-menu-dialog" aria-haspopup="dialog" onClick={show}>
         <span className="nk-menu-toggle__window"><span className="nk-menu-toggle__text"><span>Menu</span><span>Explore</span></span></span>
         <span className="nk-menu-toggle__icon" aria-hidden="true" />

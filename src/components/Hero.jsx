@@ -16,10 +16,10 @@ export default function Hero({ onNavigateToCertificates }) {
       subtitle="Crafting digital experiences that actually work."
       backgroundImage="/images2/neku.jfif"
       imageAlt="Nicos Avergonzado portrait"
-      callToAction={{ text: "View work", href: "#projects" }}
+      callToAction={{ text: "View work", href: "/project" }}
       actions={
         <>
-          <a className="portfolio-hero__secondary" href="#about">
+          <a className="portfolio-hero__secondary" href="/about">
             About me <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           {onNavigateToCertificates && (
@@ -40,7 +40,7 @@ export default function Hero({ onNavigateToCertificates }) {
               </a>
             ))}
           </div>
-          <a className="portfolio-hero__explore" href="#about">
+          <a className="portfolio-hero__explore" href="/about">
             Scroll to explore <ArrowDownRight size={17} aria-hidden="true" />
           </a>
         </>

@@ -1,5 +1,6 @@
 ﻿.project-showcase { position:relative; background:#fff; color:#171717; }
 .project-showcase .ed-heading { margin-block:36px 52px; }
+.editorial #projects-title { font-family:Inter,Arial,sans-serif; font-weight:500; line-height:1.3; letter-spacing:-.045em; text-transform:none; }
 .project-showcase__list { max-width:980px; margin-inline:auto; border-bottom:1px solid #ccc; }
 .project-showcase__row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 32px; padding:30px 20px; border-top:1px solid #ccc; transition:background .3s; }
 .project-showcase__row:hover,.project-showcase__row:focus-within { background:#f5f5f5; }

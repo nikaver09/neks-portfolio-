@@ -52,7 +52,7 @@ export default function Contact() {
     <section id="contact" className="section contact-section">
       <div className="section-shell">
         <ScrollAnimation direction="down" viewport={{ amount: 0.2, margin: "0px 0px -50px 0px" }}>
-          <div className="ed-label"><span>07 / CONTACT</span><span aria-hidden="true">＋</span></div>
+          <div className="ed-label"><span>CONTACT</span><span aria-hidden="true">＋</span></div>
         </ScrollAnimation>
 
         <div className="contact-layout">

@@ -29,7 +29,7 @@ export default function Experience() {
   return (
     <section id="experience" className="ed-band" aria-labelledby="experience-title">
       <div className="ed-label" data-rev>
-        <span>05 / EXPERIENCE</span>
+        <span>EXPERIENCE</span>
         <span aria-hidden="true">＋</span>
       </div>
 

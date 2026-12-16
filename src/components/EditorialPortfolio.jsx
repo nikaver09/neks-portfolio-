@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import Contact from './Contact';
 import Experience from './Experience';
 import Navbar from './Navbar';
+import { ProjectShowcase } from './ui/project-showcase';
 
 const projects = [
-  ['Cookbot AI', 'AI PRODUCT', 'Ingredients into ideas. A smarter way to decide what’s cooking.', 'https://cookbot-ai.vercel.app/', 'Cookbot-AI'],
-  ['E-Jeepney System', 'MOBILITY', 'Connecting routes, real-time information, and everyday journeys.', 'https://e-jeepney-system.vercel.app', 'E-jeepney-system'],
-  ['Soundscape IoT', 'CONNECTED SYSTEMS', 'Listening to environments. Turning live signals into useful action.', 'https://soundscape-iotsystem.vercel.app/', 'soundscape-Iotsystem'],
-  ['Stock Logger', 'OPERATIONS', 'A focused workspace for inventory, movements, and the details that count.', 'https://stock-logger.vercel.app/', 'Stock-logger'],
+  ['Cookbot AI', 'AI PRODUCT', 'Ingredients into ideas. A smarter way to decide what’s cooking.', 'https://cookbot-ai.vercel.app/', 'Cookbot-AI', '/images2/cookbot_preview.png'],
+  ['E-Jeepney System', 'MOBILITY', 'Connecting routes, real-time information, and everyday journeys.', 'https://e-jeepney-system.vercel.app', 'E-jeepney-system', '/images2/ejeepney_preview.png'],
+  ['Soundscape IoT', 'CONNECTED SYSTEMS', 'Listening to environments. Turning live signals into useful action.', 'https://soundscape-iotsystem.vercel.app/', 'soundscape-Iotsystem', '/images2/soundscape_preview.png'],
+  ['Stock Logger', 'OPERATIONS', 'A focused workspace for inventory, movements, and the details that count.', 'https://stock-logger.vercel.app/', 'Stock-logger', '/images2/stocklogger_preview.png'],
 ];
 const chapters = [
   ['01 / INTERFACE', 'Make it clear.', 'React · Next.js · TypeScript · Tailwind CSS'],
@@ -19,7 +20,7 @@ function Words({ children }) {
   return children.split(' ').map((word, i) => <span className="ed-word" data-rev style={{ '--d': `${i * 38}ms` }} key={`${word}-${i}`}>{word}{' '}</span>);
 }
 function Label({ children, number }) {
-  return <div className="ed-label" data-rev><span>{number} / {children}</span><span aria-hidden="true">＋</span></div>;
+  return <div className="ed-label" data-rev><span>{number && `${number} / `}{children}</span><span aria-hidden="true">＋</span></div>;
 }
 function Plate({ variant = 0, kind = 'plate' }) {
   const ref = useRef(null);
@@ -91,32 +92,31 @@ export default function EditorialPortfolio({ onCertificates }) {
     const el = root.current;
     const css = document.documentElement.style;
     const stages = [...el.querySelectorAll('.ed-stage')];
-    const track = el.querySelector('.ed-track');
+
     const media = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0, overflow = 0, lastPhase = -1, lastChapter = -1;
+    let frame = 0, lastPhase = -1, lastChapter = -1;
     const clamp = n => Math.min(1, Math.max(0, n));
     const set = (key, value) => css.setProperty(`--${key}`, value);
     const update = () => {
       frame = 0;
-      const p = stages.map(stage => { const r = stage.getBoundingClientRect(); return media.matches ? 1 : clamp(-r.top / Math.max(1, r.height - innerHeight)); });
-      set('hero-type-y', `${-90 * p[0]}px`); set('hero-type-scale', 1 - .26 * p[0]); set('hero-type-alpha', 1 - clamp(p[0] * 1.5));
-      set('manifesto-wipe', `${clamp(p[1] * 1.4) * 100}%`); set('manifesto-scale', 1 + .05 * p[1]);
-      set('rail-x', `${-overflow * p[2]}px`); set('rail-progress', p[2]);
-      set('packet-alpha', clamp(p[3] * 5)); set('packet-enter', `${38 * (1 - clamp(p[3] * 4))}px`); set('packet-scale', .78 + .22 * clamp(p[3] * 3));
-      set('packet-cut', clamp((p[3] - .8) * 5)); set('packet-meter', p[3]); set('packet-copy-x', `${-16 * p[3]}px`);
-      set('season-y', `${-4 + p[4] * 8}%`); set('season-scale', 1.1 - .045 * p[4]);
-      const nextPhase = Math.min(3, Math.floor(p[3] * 4));
-      const nextChapter = Math.min(2, Math.floor(p[4] * 3));
+      const p = Object.fromEntries(stages.map(stage => { const r = stage.getBoundingClientRect(); return [stage.id, media.matches ? 1 : clamp(-r.top / Math.max(1, r.height - innerHeight))]; }));
+      set('hero-type-y', `${-90 * p.hero}px`); set('hero-type-scale', 1 - .26 * p.hero); set('hero-type-alpha', 1 - clamp(p.hero * 1.5));
+      set('manifesto-wipe', `${clamp(p.about * 1.4) * 100}%`); set('manifesto-scale', 1 + .05 * p.about);
+      set('packet-alpha', clamp(p.process * 5)); set('packet-enter', `${38 * (1 - clamp(p.process * 4))}px`); set('packet-scale', .78 + .22 * clamp(p.process * 3));
+      set('packet-cut', clamp((p.process - .8) * 5)); set('packet-meter', p.process); set('packet-copy-x', `${-16 * p.process}px`);
+      set('season-y', `${-4 + p.skills * 8}%`); set('season-scale', 1.1 - .045 * p.skills);
+      const nextPhase = Math.min(3, Math.floor(p.process * 4));
+      const nextChapter = Math.min(2, Math.floor(p.skills * 3));
       if (nextPhase !== lastPhase) { lastPhase = nextPhase; setPhase(nextPhase); }
       if (nextChapter !== lastChapter) { lastChapter = nextChapter; setChapter(nextChapter); }
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const sync = () => { overflow = Math.max(0, track.scrollWidth - document.documentElement.clientWidth); request(); };
+    const sync = request;
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('ed-visible'); reveal.unobserve(entry.target); }
     }), { threshold: .12 });
     el.querySelectorAll('[data-rev]').forEach(item => reveal.observe(item));
-    const resize = new ResizeObserver(sync); resize.observe(track);
+    const resize = new ResizeObserver(sync); resize.observe(el);
     window.addEventListener('scroll', request, { passive: true }); window.addEventListener('resize', sync); media.addEventListener('change', sync);
     sync();
     return () => { cancelAnimationFrame(frame); reveal.disconnect(); resize.disconnect(); window.removeEventListener('scroll', request); window.removeEventListener('resize', sync); media.removeEventListener('change', sync); };
@@ -131,22 +131,21 @@ export default function EditorialPortfolio({ onCertificates }) {
         <div className="ed-hero-bottom ed-mono"><a href="#about">SCROLL TO DISCOVER ↓</a></div>
       </div></section>
       <section id="about" className="ed-stage ed-manifesto"><div className="ed-pin">
-        <Label number="01">THE APPROACH</Label>
+        <Label>THE APPROACH</Label>
         <div className="ed-manifesto-layout"><span className="ed-mono">LESS NOISE.<br />MORE INTENTION.</span><div><div className="ed-statement"><h2><Words>I turn ambitious ideas into focused, human-centred software.</Words></h2><div className="ed-statement-ink" aria-hidden="true"><Words>I turn ambitious ideas into focused, human-centred software.</Words></div></div><p className="ed-body" data-rev>I’m NK. I work across product thinking, interface design, and implementation — bringing the same care to the first wireframe and the final production detail.</p><a className="ed-text-link" href="mailto:nkavs777@gmail.com?subject=CV%20request">REQUEST MY CV ↗</a></div></div>
         <div className="ed-section-foot ed-mono"><span>CLARITY OVER CLUTTER</span><span>BUILT WITH INTENT.</span></div>
       </div></section>
-      <section id="projects" className="ed-stage ed-work"><div className="ed-pin">
-        <Label number="02">SELECTED WORK</Label><div className="ed-heading"><h2><Words>IDEAS, MADE REAL.</Words></h2><span className="ed-mono">SCROLL TO EXPLORE →<br />FOUR SELECTED PROJECTS</span></div>
-        <div className="ed-track">{projects.map(([title, type, desc, live, repo], i) => <article className="ed-project" key={title} data-rev style={{ '--d': `${i * 70}ms` }}><div className="ed-project-plate"><span className="ed-mono">PLATE / 0{i + 1}</span><Plate variant={i} /><span className="ed-plate-mark">＋</span></div><div className="ed-project-copy"><div className="ed-project-meta ed-mono" data-rev><span>{type}</span><span>2025</span></div><h3 data-rev>{title}</h3><p data-rev>{desc}</p><div className="ed-project-links ed-mono"><a href={live} target="_blank" rel="noreferrer">LIVE PROJECT ↗</a><a href={`https://github.com/nikaver09/${repo}`} target="_blank" rel="noreferrer">SOURCE ↗</a></div></div></article>)}</div>
-        <div className="ed-rail-footer"><div className="ed-meter"><span /></div><a className="ed-mono" href="https://github.com/nikaver09" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a></div>
-      </div></section>
+      <ProjectShowcase projects={projects.map(([title, category, description, link, repo, image]) => ({
+        title, category, description, link, image, year: '2025',
+        source: `https://github.com/nikaver09/${repo}`,
+      }))} />
       <section id="process" className="ed-stage ed-process"><div className="ed-pin ed-dark">
-        <Label number="03">FROM IDEA TO INTERFACE</Label><div className="ed-process-layout"><div className="ed-process-copy"><h2><Words>GOOD WORK. EVERY LAYER.</Words></h2><p>Behind every finished screen is a series of considered decisions. Here’s how the pieces come together.</p><ol className="ed-cues">{['Understand the problem', 'Design with purpose', 'Build with care', 'Refine & deliver'].map((cue, i) => <li data-rev className={i <= phase ? 'is-active' : ''} key={cue}><span className="ed-mono">0{i + 1}</span>{cue}<span aria-hidden="true">{i <= phase ? '↗' : '—'}</span></li>)}</ol><p className="ed-mono ed-status" aria-live="polite">{phases[phase]} / 0{phase + 1}</p></div>
+        <Label>FROM IDEA TO INTERFACE</Label><div className="ed-process-layout"><div className="ed-process-copy"><h2><Words>GOOD WORK. EVERY LAYER.</Words></h2><p>Behind every finished screen is a series of considered decisions. Here’s how the pieces come together.</p><ol className="ed-cues">{['Understand the problem', 'Design with purpose', 'Build with care', 'Refine & deliver'].map((cue, i) => <li data-rev className={i <= phase ? 'is-active' : ''} key={cue}><span className="ed-mono">0{i + 1}</span>{cue}<span aria-hidden="true">{i <= phase ? '↗' : '—'}</span></li>)}</ol><p className="ed-mono ed-status" aria-live="polite">{phases[phase]} / 0{phase + 1}</p></div>
         <div className="ed-packet"><div className="ed-mono ed-packet-top"><span>NK / DEVELOPMENT NOTES</span><span>001</span></div><h3>BUILT WITH<br />INTENTION.</h3><Plate variant={4} /><div className="ed-packet-rows">{[['FOUNDATION', phase >= 1 ? 'PURPOSE FIRST' : 'PENDING'], ['EXECUTION', phase >= 2 ? 'DESIGN + CODE' : 'PENDING'], ['NEXT STEP', phase >= 3 ? 'LET’S BUILD' : 'IN PROGRESS']].map(([key, value]) => <div className="ed-mono" data-rev key={key}><span>{key}</span><span>{value}</span></div>)}</div><div className="ed-perforation" /><div className="ed-packet-meter" /></div></div>
       </div></section>
-      <section id="skills" className="ed-stage ed-season"><div className="ed-pin"><Plate kind="contour" /><Label number="04">THE TOOLKIT</Label><div className="ed-season-content"><p className="ed-mono">A FULL-STACK PERSPECTIVE</p><h2><Words>DESIGNED TO DELIVER.</Words></h2><div className="ed-chapters">{chapters.map(([label, title, copy], i) => <article data-rev className={chapter === i ? 'is-active' : ''} key={label}><span className="ed-mono">{label}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></div></section>
+      <section id="skills" className="ed-stage ed-season"><div className="ed-pin"><Plate kind="contour" /><Label>THE TOOLKIT</Label><div className="ed-season-content"><p className="ed-mono">A FULL-STACK PERSPECTIVE</p><h2><Words>DESIGNED TO DELIVER.</Words></h2><div className="ed-chapters">{chapters.map(([label, title, copy], i) => <article data-rev className={chapter === i ? 'is-active' : ''} key={label}><span className="ed-mono">{label}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></div></section>
       <Experience />
-      <section className="ed-band ed-faq"><Label number="06">A FEW DETAILS</Label><div className="ed-faq-layout"><h2><Words>GOOD QUESTIONS.</Words></h2><div>{[['What do you build?', 'Responsive interfaces, full-stack applications, and practical digital tools. My work connects the experience people see with the systems behind it.'], ['How do you approach a project?', 'I start with the problem and the people using the product, then move through design, implementation, and refinement.'], ['Can we work together remotely?', 'Yes. I’m based in the Philippines and open to remote collaboration. Send me an email with your project or role.'], ['Where can I see your credentials?', 'Explore my certificates for details on networking, cybersecurity, and database learning.']].map(([question, answer], i) => <details key={question} data-rev><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p>{i === 3 && <button className="ed-text-link" onClick={onCertificates}>VIEW CERTIFICATES ↗</button>}</details>)}</div></div></section>
+      <section className="ed-band ed-faq"><Label>A FEW DETAILS</Label><div className="ed-faq-layout"><h2><Words>GOOD QUESTIONS.</Words></h2><div>{[['What do you build?', 'Responsive interfaces, full-stack applications, and practical digital tools. My work connects the experience people see with the systems behind it.'], ['How do you approach a project?', 'I start with the problem and the people using the product, then move through design, implementation, and refinement.'], ['Can we work together remotely?', 'Yes. I’m based in the Philippines and open to remote collaboration. Send me an email with your project or role.'], ['Where can I see your credentials?', 'Explore my certificates for details on networking, cybersecurity, and database learning.']].map(([question, answer], i) => <details key={question} data-rev><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p>{i === 3 && <button className="ed-text-link" onClick={onCertificates}>VIEW CERTIFICATES ↗</button>}</details>)}</div></div></section>
       <Contact />
     </main>
     <footer className="ed-footer ed-dark"><div className="ed-footer-top ed-mono"><a href="mailto:nkavs777@gmail.com">LET’S MAKE SOMETHING MATTER ↗</a><a href="#hero">BACK TO TOP ↑</a></div><p className="ed-footer-word" data-rev>LET’S BUILD.</p><div className="ed-footer-bottom ed-mono"><span>© {new Date().getFullYear()} NICOS AVERGONZADO</span><span>BUILT WITH INTENTION.</span><div><a href="https://github.com/nikaver09" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/nkewi-undefined-1096ba413/" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div></div></footer>
